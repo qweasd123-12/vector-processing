@@ -10,7 +10,13 @@ include_directories(${PROJECT_SOURCE_DIR}/include)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-SET(CMAKE_CXX_FLAGS  "-Wall -Ofast -Wextra -lrt -march=native -fpic -fopenmp -ftree-vectorize -fexceptions")
+if(MSVC)
+    # Windows MSVC compiler flags
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /O2 /openmp /EHsc")
+else()
+    # Linux/Unix GCC/Clang compiler flags
+    SET(CMAKE_CXX_FLAGS  "-Wall -Ofast -Wextra -lrt -march=native -fpic -fopenmp -ftree-vectorize -fexceptions")
+endif()
 
 add_subdirectory(sample)
 
